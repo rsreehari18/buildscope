@@ -1,0 +1,13 @@
+# module   directory       seconds   direct prerequisites
+auth       lib/auth        8
+schema     lib/schema      12
+pricing    lib/pricing     9         schema
+inventory  svc/inventory   18        schema
+cart       svc/cart        15        pricing inventory
+checkout   svc/checkout    24        auth cart
+receipt    svc/receipt     10        checkout
+catalog    svc/catalog     11        inventory
+admin      apps/admin      13        auth catalog
+web        apps/web        16        checkout catalog
+analytics  svc/analytics   40        schema
+reports    apps/reports    14        analytics

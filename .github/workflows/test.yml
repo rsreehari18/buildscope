@@ -1,0 +1,23 @@
+name: Planner checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify dependency closure, schedule and Git integration
+        run: |
+          javac --release 17 BuildScope.java BuildScopeTest.java
+          java BuildScopeTest
+      - name: Rebuild and compare the published sample
+        run: |
+          java BuildScope example.tsv --paths svc/inventory/Stock.java > report.html
+          diff -u docs/index.html report.html

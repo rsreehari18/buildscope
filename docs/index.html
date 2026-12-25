@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BuildScope | Impact report</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ef;color:#1d292b;margin:0 auto;width:min(94%,990px);font:16px/1.55 system-ui}
+header,footer{display:flex;justify-content:space-between;gap:15px;align-items:center;padding:24px 0;border-bottom:1px solid #cad2c9}
+header b{font-size:21px;letter-spacing:-1px}a{color:#106454}h1{font-size:clamp(34px,5.5vw,62px);letter-spacing:-.055em;line-height:1.04;margin:20px 0}
+small,code,summary{font:14px/1.6 monospace}small{display:block;margin-top:36px;color:#246353;letter-spacing:.08em}
+section{padding:20px 26px;background:#142e31;color:#e9fff5;display:flex;gap:5%;margin:26px 0;border-radius:16px}
+strong{display:block;font-size:clamp(22px,4vw,38px);color:#aff5cc}section div{flex:1}
+details{border-top:1px solid #ccd4cb;padding:12px 0}summary{display:grid;grid-template-columns:23% 1fr 15%;align-items:center;cursor:pointer}
+summary:hover,details[open]{background:#e4ebe1}summary b{overflow-wrap:anywhere}summary span{text-align:right}
+.track{height:23px;background:repeating-linear-gradient(90deg,#cad4cc 0 1px,transparent 1px 10%);position:relative}
+i{border-radius:4px;position:absolute;height:100%;background:#7ab7a5;min-width:2px}i.hot{background:#d94f23}
+p,code{overflow-wrap:anywhere}footer{margin-top:28px;flex-wrap:wrap}h2{letter-spacing:-.04em}
+@media(max-width:570px){section{font-size:12px;padding:16px}summary{font-size:12px;grid-template-columns:28% 1fr 15%}header{font-size:13px}}
+</style>
+<header><b>▥ BuildScope</b><a href="https://github.com/rsreehari18/buildscope">Source &amp; CLI ↗</a></header>
+<small>CI PLANNING / IMPACT REPORT</small>
+<h1>7 of 12 modules selected</h1><code>svc/inventory/Stock.java</code><section><div><strong>73s</strong>Earliest finish</div><div><strong>107s</strong>Worker time</div><div><strong>5</strong>Skipped modules</div></section><h2>Parallel schedule</h2><p>Orange marks one critical path. Select a job for its dependencies and selection reason.</p><details><summary><b>inventory</b><div class="track"><i class="hot" style="left:0.0%;width:24.65753424657534%"></i></div><span>18s</span></summary><code>0–18s · changed · Requires schema</code></details><details><summary><b>cart</b><div class="track"><i class="hot" style="left:24.65753424657534%;width:20.54794520547945%"></i></div><span>15s</span></summary><code>18–33s · via inventory · Requires pricing, inventory</code></details><details><summary><b>catalog</b><div class="track"><i class="" style="left:24.65753424657534%;width:15.068493150684931%"></i></div><span>11s</span></summary><code>18–29s · via inventory · Requires inventory</code></details><details><summary><b>admin</b><div class="track"><i class="" style="left:39.726027397260275%;width:17.80821917808219%"></i></div><span>13s</span></summary><code>29–42s · via catalog · Requires auth, catalog</code></details><details><summary><b>checkout</b><div class="track"><i class="hot" style="left:45.205479452054796%;width:32.87671232876713%"></i></div><span>24s</span></summary><code>33–57s · via cart · Requires auth, cart</code></details><details><summary><b>receipt</b><div class="track"><i class="" style="left:78.08219178082192%;width:13.698630136986301%"></i></div><span>10s</span></summary><code>57–67s · via checkout · Requires checkout</code></details><details><summary><b>web</b><div class="track"><i class="hot" style="left:78.08219178082192%;width:21.91780821917808%"></i></div><span>16s</span></summary><code>57–73s · via catalog · Requires checkout, catalog</code></details><p><b>Critical path</b> &nbsp;inventory → cart → checkout → web</p><footer>Estimated from manifest durations. Assumes unlimited workers and cached unaffected dependencies.</footer></html>
